@@ -1,123 +1,20 @@
-* {
-
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    
-}
 body {
-
-      background: url('../images/VantacoreHome.PNG') center/cover no-repeat fixed;
-      background-color: #0a0a0a;
-      color: #f0f0f0;
-      
-      
-    
+  background: #0a0a0a url("../images/VantacoreHome.PNG") center / cover no-repeat fixed;
+  color: #f0f0f0;
 }
-.page-home header {
-
-      text-align: center;
-      margin-top: 2rem;
-    
-}
-.hero-banner img {
-
-      max-width: 80vw;
-      height: auto;
-    
-}
-.hero-text {
-
-      display: none;
-    
-}
-.section {
-
-      padding: 2rem;
-      max-width: 1000px;
-      margin: auto;
-      text-align: center;
-    
-}
-.cards-grid {
-
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      padding: 1rem;
-    
-}
-.card {
-
-      background: rgba(17, 17, 17, 0.9);
-      padding: 1rem;
-      border: 2px solid #ff0033;
-      border-radius: 12px;
-      transition: all 0.3s ease;
-    
-}
-.card:hover {
-
-      box-shadow: 0 0 15px #ff0033;
-      transform: scale(1.03);
-    
-}
-.card .icon img {
-
-      width: auto;
-      max-width: 120px;
-      height: auto;
-      max-height: 100px;
-      display: block;
-      margin: 0 auto 1rem auto;
-    
-}
-/* Responsive */
-    @media screen and (max-width: 768px) {
-
-      .hero-banner img {
-        display: none;
-}
-
-      .hero-text {
-        display: block;
-        text-align: center;
-        margin-top: 2rem;
-      }
-
-      .hero-text h1 {
-        color: #ff0033;
-        font-size: 2rem;
-      }
-
-      .hero-text h2 {
-        color: #ccc;
-        font-size: 1rem;
-        margin-bottom: 2rem;
-      }
-
-      .nav-links {
-        display: none;
-        flex-direction: column;
-        background-color: #111;
-        position: absolute;
-        top: 70px;
-        right: 10px;
-        width: 200px;
-        border: 1px solid #ff0033;
-        padding: 1rem;
-      }
-
-      .nav-links.show {
-        display: flex;
-      }
-
-      .hamburger {
-        display: block;
-      }
-
-      .nav-logo {
-        height: 50px;
-      }
-    
+.page-home { padding-bottom: 50px; }
+.page-home .hero-banner { margin: 32px auto 0; text-align: center; }
+.page-home .hero-banner img { display: block; max-width: min(80vw, 1050px); height: auto; margin: auto; }
+.page-home .hero-text { display: none; }
+.page-home .section { padding: 32px 20px; max-width: 1000px; margin: 0 auto; text-align: center; }
+.page-home .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; padding: 16px 0; }
+.page-home .card { background: rgba(17,17,17,.92); padding: 24px; border: 2px solid #ff0033; border-radius: 12px; transition: transform .3s, box-shadow .3s; }
+.page-home .card:hover { box-shadow: 0 0 15px #ff0033; transform: translateY(-4px); }
+.page-home .card .icon img { display: block; max-width: 120px; max-height: 100px; width: auto; height: auto; margin: 0 auto 16px; }
+@media (max-width: 768px) {
+  .page-home .hero-banner img { display: none; }
+  .page-home .hero-text { display: block; text-align: center; margin: 32px 16px 0; }
+  .page-home .hero-text h1 { color: #ff0033; font-size: 2rem; }
+  .page-home .hero-text h2 { color: #ccc; font-size: 1rem; margin-bottom: 32px; }
+  .page-home .section { padding: 24px 16px; }
 }
