@@ -1,0 +1,13 @@
+body { background: #121212; color: #f5f5f5; }
+.page-about { padding: 28px 16px 65px; }
+.page-about header { text-align: center; margin-bottom: 32px; }
+.page-about h1 { font-size: 2.5rem; color: #ff3c28; }
+.page-about section { max-width: 900px; margin: 0 auto; padding: 24px; background: #1e1e1e; border-radius: 12px; box-shadow: 0 0 14px rgba(255,60,40,.3); }
+.page-about section p { line-height: 1.65; }
+.page-about .highlight { color: #ff3c28; font-weight: 700; }
+.page-about .mascot { text-align: center; margin-top: 32px; }
+.page-about .mascot img { display: block; max-width: 100%; height: auto; margin: 16px auto; }
+@media (max-width: 768px) {
+  .page-about h1 { font-size: 2rem; }
+  .page-about section { padding: 16px; }
+}

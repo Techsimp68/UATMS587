@@ -1,0 +1,23 @@
+body { background: #0b0b0f; color: #fff; }
+.page-contact { padding: 20px 16px 65px; }
+.page-contact .page-title { text-align: center; margin: 20px 0 30px; font-size: 2rem; color: #ff0033; }
+.page-contact form { max-width: 800px; margin: auto; background: #1a1a1a; padding: 32px; border-radius: 12px; box-shadow: 0 0 15px rgba(255,0,51,.3); }
+.page-contact label { display: block; margin-top: 16px; font-weight: 700; }
+.page-contact input:not([type="checkbox"]), .page-contact select, .page-contact textarea { display: block; width: 100%; padding: 12px; margin-top: 5px; background: #0f0f0f; color: #fff; border: 1px solid #555; border-radius: 6px; }
+.page-contact textarea { resize: vertical; }
+.page-contact input:focus, .page-contact select:focus, .page-contact textarea:focus { outline: 2px solid #ff7969; outline-offset: 2px; }
+.page-contact .checkbox-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 8px; }
+.page-contact .checkbox-group label { display: inline-flex; align-items: center; gap: 4px; margin-top: 0; font-weight: 500; }
+.page-contact input[type="checkbox"] { width: auto; margin: 0 4px 0 0; }
+.page-contact .hidden { display: none; }
+.page-contact button[type="submit"] { display: block; background: #ff0033; border: 0; padding: 14px 24px; color: white; font-weight: 700; border-radius: 6px; cursor: pointer; margin-top: 24px; width: 100%; }
+.page-contact button[type="submit"]:hover { background: #cc002a; }
+.page-contact button:disabled { opacity: .6; cursor: not-allowed; }
+.page-contact .message-success { text-align: center; padding: 14px; color: #00ff99; }
+.page-contact .message-error { text-align: center; padding: 14px; color: #ff7969; }
+.page-contact .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+#formStatus { margin-top: 14px; }
+@media (max-width: 600px) {
+  .page-contact form { padding: 20px 16px; }
+  .page-contact .page-title { font-size: 1.5rem; }
+}
