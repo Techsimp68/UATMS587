@@ -28,7 +28,7 @@
     </div>
     <div class="nerd-stack">
       {% for project in projects %}
-      <article class="nerd-project" style="--stack-index: {{ loop.index0 }}" data-project="{{ project.slug }}">
+      <article class="nerd-project" style="--stack-top: {{ 92 + loop.index0 * 8 }}px" data-project="{{ project.slug }}">
         <div class="nerd-project__index">QUEST {{ "%02d"|format(loop.index) }} / {{ project.category }}</div>
         <div class="nerd-project__body">
           <div>
