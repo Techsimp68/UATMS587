@@ -96,7 +96,7 @@ Jinja escapes interpolated strings by default when rendering HTML, reducing the 
 
 **Business (`templates/business.html`, `static/css/business.css`):** Professional hierarchy: hero → capabilities → comparison table → approach → contact. The native HTML `<table>` uses `<thead>`, column `<th scope="col">`, and row `<th scope="row">`. This is semantically useful for assistive technology and easy to scan. On narrow screens, a scrollable wrapper preserves all columns rather than shrinking them into illegible text.
 
-**Nerd (`templates/nerd.html`, `static/css/nerd.css`):** More visual typography, colorful panels, and sticky-scroll cards. CSS `position: sticky` keeps a card visible until the following card advances. The `--stack-index` custom property offsets each successive card. On mobile or when reduced motion is preferred, cards return to a simple vertical flow so overlapping panels do not harm readability.
+**Nerd (`templates/nerd.html`, `static/css/nerd.css`):** More visual typography, colorful panels, and sticky-scroll cards. CSS `position: sticky` keeps a card visible until the following card advances. The template computes each card's pixel offset and sets the `--stack-top` CSS custom property, which determines where it sticks. On mobile or when reduced motion is preferred, cards return to a simple vertical flow so overlapping panels do not harm readability.
 
 Why two distinct layouts instead of two different color palettes? Because audience needs influence **information density, reading order and interaction patterns**, not just aesthetics.
 
