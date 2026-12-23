@@ -1,0 +1,45 @@
+body.theme-business { background: #0b121b; color: #f1f7fc; }
+.business { background: linear-gradient(180deg,#0c1522,#0a111b 52%,#0b1019); }
+.business-hero { max-width: 1200px; min-height: 550px; margin: auto; padding: clamp(48px,7vw,100px) 24px; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 35px; }
+.business-eyebrow { color: #7dbff0; letter-spacing: .16em; font-size: .73rem; font-weight: 800; }
+.business-hero h1 { font-size: clamp(2.4rem,4.7vw,4.6rem); letter-spacing: -.055em; line-height: 1.06; margin: 17px 0; }
+.business-hero h1 span { color: #92d1ff; }
+.business-hero__copy > p:not(.business-eyebrow) { color: #bccbda; max-width: 600px; }
+.business-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.business-button { padding: 13px 19px; text-decoration: none; font-weight: 750; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; }
+.business-button--primary { background: #95d6ff; color: #0a1a27; }
+.business-button--primary:hover { background: #d1eeff; }
+.business-button--secondary { border: 1px solid #6b8da8; color: #e5f6ff; }
+.business-button--secondary:hover { background: #1c3448; }
+.business-hero .business-hero__note { font-size: .77rem; color: #8fa9be; margin-top: 24px; }
+.business-hero__art { position: relative; padding: 18px; background: radial-gradient(circle at 48% 35%,rgba(51,115,160,.23),transparent 65%),#111d2b; border: 1px solid #2b4254; border-radius: 24px; overflow: hidden; min-height: 290px; display: flex; align-items: center; justify-content: center; }
+.business-hero__art img { width: 100%; max-height: 300px; object-fit: contain; filter: drop-shadow(0 20px 20px #0007); }
+.business-hero__art span { position: absolute; bottom: 14px; left: 18px; color: #accfe3; font-size: .63rem; letter-spacing: .13em; }
+.business-section { padding: 72px 24px; max-width: 1200px; margin: auto; scroll-margin-top: 90px; }
+.business-section__heading { margin-bottom: 31px; }
+.business-section__heading h2 { font-size: clamp(1.8rem,3.3vw,2.8rem); letter-spacing: -.04em; margin: 10px 0; }
+.business-section__heading > p:last-child { color: #b4c5d2; max-width: 700px; }
+.business-services, .business-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.business-service, .business-steps article { padding: 28px; border: 1px solid #2b4051; border-radius: 14px; background: #14212e; }
+.business-service__number { font-size: .8rem; color: #75b9e9; font-weight: 800; }
+.business-service h3 { margin: 19px 0 8px; font-size: 1.28rem; }
+.business-service p, .business-steps p { color: #bbcad7; font-size: .95rem; }
+.business-section--table { max-width: 100%; background: #111e2b; }
+.business-section--table > * { max-width: 1152px; margin-left: auto; margin-right: auto; }
+.business-table-scroll { overflow-x: auto; border: 1px solid #385065; border-radius: 12px; }
+.business-table { width: 100%; border-collapse: collapse; min-width: 730px; background: #111c29; }
+.business-table th, .business-table td { border-bottom: 1px solid #2b3f50; padding: 19px 18px; vertical-align: top; text-align: left; }
+.business-table th:first-child { min-width: 160px; }
+.business-table thead { background: #1c3244; color: #cbe8fb; }
+.business-table tbody tr:nth-child(even) { background: rgba(255,255,255,.028); }
+.business-table tbody tr:last-child th, .business-table tbody tr:last-child td { border-bottom: 0; }
+.business-table tbody td:last-child { color: #c2d1de; min-width: 260px; }
+.project-status { display: inline-block; white-space: nowrap; padding: 4px 10px; border-radius: 20px; background: #243c4a; color: #cfebfa; font-size: .77rem; }
+.project-status--completed { color: #a1f0d2; background: #173f38; }
+.project-status--in-progress { color: #ffe2aa; background: #4b381b; }
+.business-table-note { font-size: .82rem; color: #9cbbd1; padding-top: 9px; }
+.business-steps article strong { font-size: 1.2rem; }
+.business-cta { margin-top: 34px; border-top: 1px solid #36516a; padding: 28px 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.business-cta h3 { font-size: 1.35rem; margin: 0 0 7px; }
+.business-cta p { color: #bacad7; margin: 0; }
+@media (max-width: 820px) { .business-hero { grid-template-columns: 1fr; padding-top: 48px; } .business-hero__art { min-height: 220px; } .business-services, .business-steps { grid-template-columns: 1fr; } .business-section { padding: 52px 16px; } .business-cta { flex-direction: column; align-items: flex-start; } }
