@@ -9,5 +9,5 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   nav.addEventListener("click", (event) => { if (event.target.closest("a")) close(); });
   document.addEventListener("keydown", (event) => { if (event.key === "Escape") close(); });
-  window.matchMedia("(min-width: 769px)").addEventListener("change", (event) => { if (event.matches) close(); });
+  window.matchMedia("(min-width: 921px)").addEventListener("change", (event) => { if (event.matches) close(); });
 });

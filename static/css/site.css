@@ -27,7 +27,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .site-menu-toggle span { display: block; width: 23px; height: 2px; background: currentColor; border-radius: 2px; }
 .site-footer { margin: 0; padding: 30px 20px; color: var(--site-muted); border-top: 1px solid var(--site-border); background: #0c0c10; text-align: center; font-size: .85rem; }
 input[type="checkbox"] { width: auto; padding: 0; margin: 0 6px 0 0; vertical-align: middle; }
-@media (max-width: 768px) {
+@media (max-width: 920px) {
   .site-header__inner { min-height: 66px; padding: 8px 16px; flex-wrap: wrap; gap: 8px; }
   .site-brand .site-logo { height: 46px; max-height: 46px; max-width: 140px; }
   .site-header .site-menu-toggle { display: flex; margin-left: auto; }
@@ -39,3 +39,11 @@ input[type="checkbox"] { width: auto; padding: 0; margin: 0 6px 0 0; vertical-al
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.site-footer__links { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-left: 20px; }
+.site-footer__links a { color: #c3c6d6; text-decoration: none; }
+.site-footer__links a:hover { color: #fff; text-decoration: underline; }
+.site-header .site-nav .site-nav__switch { color: #ded8e8; border: 1px solid rgba(255,255,255,.2); border-radius: 7px; padding: 8px 12px; }
+.theme-business .site-header .site-nav .site-nav__switch { border-color: #497998; color: #b7e2ff; }
+.theme-nerd .site-header .site-nav .site-nav__switch { border-color: #8653aa; color: #e4bfff; }
+@media (max-width: 920px) { .site-header .site-nav .site-nav__switch { margin-top: 6px; } .site-footer__links { display: flex; margin: 10px auto 0; } }

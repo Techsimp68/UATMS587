@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}VantaCore | Business Solutions{% endblock %}
+{% block meta_description %}Explore VantaCore software development, automation, consulting and project work.{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/business.css') }}">{% endblock %}
+{% block content %}
+<div class="business">
+  <section class="business-hero" aria-labelledby="business-title">
+    <div class="business-hero__copy">
+      <p class="business-eyebrow">VANTACORE / ENGINEERING & SOLUTIONS</p>
+      <h1 id="business-title">Build software that <span>solves real problems.</span></h1>
+      <p>From automation and internal tools to SaaS concepts, VantaCore approaches projects with practical engineering, maintainability and clear communication.</p>
+      <div class="business-actions">
+        <a href="#projects" class="business-button business-button--primary">Explore Projects</a>
+        <a href="{{ url_for('contact', audience='business') }}" class="business-button business-button--secondary">Discuss a Project</a>
+      </div>
+      <p class="business-hero__note">Projects are labeled by their current stage, not fictional results.</p>
+    </div>
+    <div class="business-hero__art" data-animation-slot="business-hero" aria-hidden="true">
+      <img src="{{ url_for('static', filename='images/VantaCoreHero.png') }}" alt="">
+      <span>ENGINEERING / SOFTWARE / AUTOMATION</span>
+    </div>
+  </section>
+
+  <section class="business-section" id="services" aria-labelledby="business-services-title">
+    <div class="business-section__heading">
+      <p class="business-eyebrow">01 / CAPABILITIES</p>
+      <h2 id="business-services-title">What VantaCore works on</h2>
+      <p>Where technical execution and business needs meet.</p>
+    </div>
+    <div class="business-services">
+      {% for service in services %}
+      <article class="business-service">
+        <span class="business-service__number">{{ service.number }}</span>
+        <h3>{{ service.name }}</h3>
+        <p>{{ service.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="business-section business-section--table" id="projects" aria-labelledby="business-projects-title">
+    <div class="business-section__heading">
+      <p class="business-eyebrow">02 / SELECTED WORK</p>
+      <h2 id="business-projects-title">Projects at a glance</h2>
+      <p>One clear index of the projects, their focus and their actual development stage.</p>
+    </div>
+    <div class="business-table-scroll" role="region" tabindex="0" aria-label="Business project comparison table">
+      <table class="business-table">
+        <thead><tr><th scope="col">Project</th><th scope="col">Focus</th><th scope="col">Stage</th><th scope="col">Overview</th></tr></thead>
+        <tbody>
+        {% for project in projects %}
+          <tr>
+            <th scope="row">{{ project.title }}</th>
+            <td>{{ project.category }}</td>
+            <td><span class="project-status project-status--{{ project.status|lower|replace(' ', '-') }}">{{ project.status }}</span></td>
+            <td>{{ project.summary }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="business-table-note">On smaller screens, swipe horizontally to view the full table.</p>
+  </section>
+
+  <section class="business-section" id="approach" aria-labelledby="business-approach-title">
+    <div class="business-section__heading">
+      <p class="business-eyebrow">03 / OUR APPROACH</p>
+      <h2 id="business-approach-title">Discovery → Build → Improve</h2>
+    </div>
+    <div class="business-steps">
+      <article><strong>Discover</strong><p>Clarify users, goals, constraints and what success should look like.</p></article>
+      <article><strong>Build</strong><p>Choose a maintainable architecture, work incrementally, and test.</p></article>
+      <article><strong>Improve</strong><p>Collect feedback, prioritize changes and refine the result.</p></article>
+    </div>
+    <div class="business-cta">
+      <div><h3>Have a software idea?</h3><p>Tell us what problem you're trying to solve.</p></div>
+      <a class="business-button business-button--primary" href="{{ url_for('contact', audience='business') }}">Start a Conversation</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

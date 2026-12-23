@@ -3,7 +3,7 @@ body { background: #0b0b0f; color: #fff; }
 .page-contact .page-title { text-align: center; margin: 20px 0 30px; font-size: 2rem; color: #ff0033; }
 .page-contact form { max-width: 800px; margin: auto; background: #1a1a1a; padding: 32px; border-radius: 12px; box-shadow: 0 0 15px rgba(255,0,51,.3); }
 .page-contact label { display: block; margin-top: 16px; font-weight: 700; }
-.page-contact input:not([type="checkbox"]), .page-contact select, .page-contact textarea { display: block; width: 100%; padding: 12px; margin-top: 5px; background: #0f0f0f; color: #fff; border: 1px solid #555; border-radius: 6px; }
+.page-contact input:not([type="checkbox"]):not([type="hidden"]), .page-contact select, .page-contact textarea { display: block; width: 100%; padding: 12px; margin-top: 5px; background: #0f0f0f; color: #fff; border: 1px solid #555; border-radius: 6px; }
 .page-contact textarea { resize: vertical; }
 .page-contact input:focus, .page-contact select:focus, .page-contact textarea:focus { outline: 2px solid #ff7969; outline-offset: 2px; }
 .page-contact .checkbox-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 8px; }
@@ -21,3 +21,5 @@ body { background: #0b0b0f; color: #fff; }
   .page-contact form { padding: 20px 16px; }
   .page-contact .page-title { font-size: 1.5rem; }
 }
+
+.page-contact .contact-intro { max-width: 680px; margin: -8px auto 28px; text-align: center; color: #d1ccda; }

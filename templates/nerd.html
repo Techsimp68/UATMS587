@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}VantaCore | Fellow Nerds{% endblock %}
+{% block meta_description %}Explore VantaCore games, coding experiments and Wolfie's side of the internet.{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/nerd.css') }}">{% endblock %}
+{% block content %}
+<div class="nerd">
+  <section class="nerd-hero" aria-labelledby="nerd-title">
+    <div class="nerd-hero__copy">
+      <p class="nerd-eyebrow">VANTACORE / THE OTHER SIDE OF THE VOID</p>
+      <h1 id="nerd-title">Oh, you're <em>one of us.</em></h1>
+      <p>Games, experiments, creative rabbit holes and the occasional idea that gets way out of hand. Welcome to Wolfie's side of the internet.</p>
+      <div class="nerd-hero__links">
+        <a class="nerd-button" href="#projects">Explore Projects ↓</a>
+        <a class="nerd-link" href="{{ url_for('contact', audience='nerd') }}">Got an idea? Say hello ↗</a>
+      </div>
+    </div>
+    <div class="nerd-hero__mascot" data-animation-slot="nerd-hero" aria-hidden="true">
+      <img src="{{ url_for('static', filename='images/wolfreact.png') }}" alt="">
+      <span>WOLFIE'S WORKSHOP / ENTER AT YOUR OWN RISK</span>
+    </div>
+  </section>
+
+  <section class="nerd-projects" id="projects" aria-labelledby="nerd-projects-title">
+    <div class="nerd-projects__intro">
+      <p class="nerd-eyebrow">01 / SIDE QUESTS</p>
+      <h2 id="nerd-projects-title">Things from the <em>workshop.</em></h2>
+      <p>A sticky-scroll stack of game ideas, personal builds and experiments. Some are finished; some are finding their feet.</p>
+    </div>
+    <div class="nerd-stack">
+      {% for project in projects %}
+      <article class="nerd-project" style="--stack-top: {{ 92 + loop.index0 * 8 }}px" data-project="{{ project.slug }}">
+        <div class="nerd-project__index">QUEST {{ "%02d"|format(loop.index) }} / {{ project.category }}</div>
+        <div class="nerd-project__body">
+          <div>
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.summary }}</p>
+            <div class="nerd-tags">
+              {% for technology in project.technologies %}<span>{{ technology }}</span>{% endfor %}
+            </div>
+          </div>
+          <div class="nerd-project__aside">
+            <span class="nerd-project__status">{{ project.status }}</span>
+            <span aria-hidden="true" class="nerd-project__spark">✦</span>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="nerd-workshop" id="workshop" aria-labelledby="workshop-title">
+    <p class="nerd-eyebrow">02 / BEHIND THE CURTAIN</p>
+    <h2 id="workshop-title">More than a project list.</h2>
+    <p>More kinds of content that can grow into this corner over time.</p>
+    <div class="nerd-workshop__grid">
+      {% for interest in interests %}
+      <article><span aria-hidden="true">✧</span><h3>{{ interest.name }}</h3><p>{{ interest.description }}</p></article>
+      {% endfor %}
+    </div>
+    <div class="nerd-workshop__footer">
+      <p>Need the professional version? The business portal is only one hop away.</p>
+      <a href="{{ url_for('business') }}">Visit the Business Side ↗</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

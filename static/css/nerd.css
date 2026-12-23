@@ -1,0 +1,59 @@
+body.theme-nerd { background: #0c0717; color: #f9f2ff; }
+.nerd { overflow: clip; background: radial-gradient(circle at 80% 3%,#321b4c 0,transparent 32%),linear-gradient(#0b0918,#0e0a20 55%,#0a0815); }
+.nerd-eyebrow { color: #d3a2ff; letter-spacing: .18em; font-size: .75rem; font-weight: 800; }
+.nerd-hero { min-height: 540px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 25px; padding: 65px 24px; }
+.nerd-hero h1 { font-size: clamp(2.7rem,5.2vw,5.2rem); letter-spacing: -.06em; line-height: 1.04; margin: 16px 0 22px; }
+.nerd-hero h1 em { font-style: normal; color: #d8a1ff; text-shadow: 0 0 30px #8d3fbc66; }
+.nerd-hero__copy > p:not(.nerd-eyebrow) { max-width: 590px; font-size: 1.1rem; color: #d6c7e1; }
+.nerd-hero__links { display: flex; gap: 19px; flex-wrap: wrap; align-items: center; margin-top: 30px; }
+.nerd-button { display: inline-flex; gap: 14px; padding: 13px 21px; background: #cc94fa; border-radius: 9px; color: #160d22; text-decoration: none; font-weight: 800; }
+.nerd-button:hover { background: #e3bffa; }
+.nerd-link { color: #ead5f9; text-decoration: underline; text-underline-offset: 5px; }
+.nerd-hero__mascot { min-height: 335px; position: relative; border: 1px solid #66457c; background: radial-gradient(circle at center,#53256b66,transparent 65%),linear-gradient(160deg,#251536,#110c20); border-radius: 30px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.nerd-hero__mascot img { width: min(85%,360px); height: 320px; object-fit: contain; filter: drop-shadow(0 18px 25px #0008); }
+.nerd-hero__mascot span { position: absolute; left: 19px; bottom: 16px; font-size: .65rem; letter-spacing: .14em; color: #d4b2ea; }
+.nerd-projects { max-width: 1100px; margin: 0 auto; padding: 72px 24px 95px; scroll-margin-top: 90px; }
+.nerd-projects__intro { margin-bottom: 46px; }
+.nerd-projects__intro h2 { font-size: clamp(2rem,4vw,3.3rem); margin: 14px 0; letter-spacing: -.04em; }
+.nerd-projects__intro h2 em { font-style: normal; color: #d2a5fe; }
+.nerd-projects__intro > p:last-child { color: #c9b9d9; max-width: 630px; }
+.nerd-stack { display: grid; gap: 42px; padding-bottom: 55px; }
+.nerd-project { position: sticky; top: var(--stack-top, 92px); min-height: 255px; padding: 26px; background: linear-gradient(135deg,#302043,#191127 72%); border: 1px solid #6b4b89; border-radius: 22px; box-shadow: 0 23px 46px #050408b8; }
+.nerd-project:nth-child(3n+2) { background: linear-gradient(135deg,#263048,#15172e 72%); border-color: #526f9d; }
+.nerd-project:nth-child(3n+3) { background: linear-gradient(135deg,#412742,#1c1428 72%); border-color: #92517e; }
+.nerd-project__index { color: #c7b1e2; font-size: .72rem; letter-spacing: .13em; font-weight: 750; text-transform: uppercase; }
+.nerd-project__body { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+.nerd-project h3 { font-size: clamp(1.55rem,3.2vw,2.3rem); line-height: 1.1; margin: 19px 0 11px; }
+.nerd-project__body > div:first-child { max-width: 690px; }
+.nerd-project p { color: #e1d9ed; margin: 0 0 19px; }
+.nerd-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.nerd-tags span { border: 1px solid #866da2; color: #edd9ff; border-radius: 20px; padding: 4px 11px; font-size: .72rem; }
+.nerd-project__aside { display: flex; align-items: flex-end; flex-direction: column; gap: 27px; min-width: 105px; }
+.nerd-project__status { background: #654078; color: #f9e4ff; font-size: .78rem; border-radius: 15px; padding: 6px 10px; white-space: nowrap; }
+.nerd-project__spark { font-size: 3.4rem; line-height: 1; color: #d5adff; opacity: .5; }
+.nerd-workshop { border-top: 1px solid #4a325a; padding: 90px max(24px,calc((100% - 1152px) / 2)); scroll-margin-top: 90px; background: #171026; }
+.nerd-workshop h2 { font-size: clamp(2rem,3.8vw,3.1rem); letter-spacing: -.04em; margin: 10px 0; }
+.nerd-workshop > p:not(.nerd-eyebrow) { color: #c9b9d9; }
+.nerd-workshop__grid { margin-top: 30px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.nerd-workshop__grid article { padding: 25px; border: 1px solid #604673; background: #241830; border-radius: 15px; }
+.nerd-workshop__grid article > span { font-size: 2rem; color: #c691ee; }
+.nerd-workshop__grid h3 { margin: 12px 0 8px; }
+.nerd-workshop__grid p { color: #cfbfdf; font-size: .95rem; }
+.nerd-workshop__footer { display: flex; gap: 16px; align-items: center; justify-content: space-between; margin-top: 36px; border-top: 1px solid #59436b; padding-top: 22px; }
+.nerd-workshop__footer p { color: #d9c8e7; }
+.nerd-workshop__footer a { color: #eed3ff; font-weight: 700; }
+@media (max-width: 800px) {
+  .nerd-hero { grid-template-columns: 1fr; padding: 45px 16px; }
+  .nerd-hero__mascot { min-height: 230px; }
+  .nerd-hero__mascot img { height: 230px; }
+  .nerd-projects { padding: 50px 16px; }
+  .nerd-stack { gap: 20px; padding-bottom: 0; }
+  .nerd-project { position: relative; top: auto; min-height: 0; padding: 20px; }
+  .nerd-project__body { flex-direction: column; }
+  .nerd-project__aside { align-items: flex-start; flex-direction: row; }
+  .nerd-project__spark { display: none; }
+  .nerd-workshop { padding: 55px 16px; }
+  .nerd-workshop__grid { grid-template-columns: 1fr; }
+  .nerd-workshop__footer { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .nerd-project { position: relative; top: auto; } }

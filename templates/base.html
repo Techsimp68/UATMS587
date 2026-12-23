@@ -4,32 +4,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b10">
+  <meta name="description" content="{% block meta_description %}VantaCore creates software, games and experimental technology.{% endblock %}">
   <title>{% block title %}VantaCore{% endblock %}</title>
-  {% block page_styles %}{% endblock %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+  {% block page_styles %}{% endblock %}
 </head>
-<body>
+<body class="theme-{{ audience if audience in ('business', 'nerd') else 'default' }}">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-brand" href="{{ url_for('home') }}" aria-label="VantaCore home">
+      <a class="site-brand" href="{{ url_for('home') }}" aria-label="VantaCore — choose your world">
         <img class="site-logo" src="{{ url_for('static', filename='images/Vantacore.png') }}" alt="VantaCore" width="160" height="56">
       </a>
       <button class="site-menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">
         <span></span><span></span><span></span>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Home</a>
-        <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>About</a>
-        <a href="{{ url_for('services') }}" {% if request.endpoint == 'services' %}aria-current="page"{% endif %}>Services</a>
-        <a href="{{ url_for('get_projects') }}" {% if request.endpoint == 'get_projects' %}aria-current="page"{% endif %}>Projects</a>
-        <a href="{{ url_for('contact') }}" {% if request.endpoint == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+        {% if audience == 'business' %}
+          <a href="{{ url_for('business') }}" aria-current="page">Business</a>
+          <a href="{{ url_for('business') }}#services">Services</a>
+          <a href="{{ url_for('business') }}#projects">Projects</a>
+          <a href="{{ url_for('business') }}#approach">Approach</a>
+          <a href="{{ url_for('contact', audience='business') }}">Contact</a>
+          <a class="site-nav__switch" href="{{ url_for('nerd') }}">Fellow Nerd ↗</a>
+        {% elif audience == 'nerd' %}
+          <a href="{{ url_for('nerd') }}" aria-current="page">Fellow Nerd</a>
+          <a href="{{ url_for('nerd') }}#projects">Projects</a>
+          <a href="{{ url_for('nerd') }}#workshop">The Workshop</a>
+          <a href="{{ url_for('contact', audience='nerd') }}">Say Hello</a>
+          <a class="site-nav__switch" href="{{ url_for('business') }}">Business ↗</a>
+        {% else %}
+          <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Choose a World</a>
+          <a href="{{ url_for('business') }}">Business</a>
+          <a href="{{ url_for('nerd') }}">Fellow Nerd</a>
+          <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>About</a>
+          <a href="{{ url_for('contact') }}" {% if request.endpoint == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+        {% endif %}
       </nav>
     </div>
   </header>
   <main id="main-content">{% block content %}{% endblock %}</main>
   <footer class="site-footer">
-    <span>&copy; {{ current_year }} VantaCore. Forging Innovative Digital Solutions.</span>
+    <span>&copy; {{ current_year }} VantaCore. From the Void We Build.</span>
+    <span class="site-footer__links">
+      <a href="{{ url_for('home') }}">Choose a World</a>
+      <a href="{{ url_for('business') }}">Business</a>
+      <a href="{{ url_for('nerd') }}">Fellow Nerd</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+    </span>
   </footer>
   <script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
   {% block scripts %}{% endblock %}

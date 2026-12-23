@@ -5,6 +5,7 @@ import re
 import smtplib
 
 from flask import Flask, render_template, request, jsonify
+from catalog import BUSINESS_SERVICES, NERD_INTERESTS, projects_for
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
@@ -21,9 +22,23 @@ def home():
     return render_template("index.html")
 
 
+@app.route("/business")
+def business():
+    return render_template("business.html", audience="business",
+                           services=BUSINESS_SERVICES, projects=projects_for("business"))
+
+
+@app.route("/nerd")
+def nerd():
+    return render_template("nerd.html", audience="nerd",
+                           interests=NERD_INTERESTS, projects=projects_for("nerd"))
+
+
 @app.route("/contact")
 def contact():
-    return render_template("contact.html")
+    requested_audience = request.args.get("audience")
+    audience = requested_audience if requested_audience in ("business", "nerd") else None
+    return render_template("contact.html", audience=audience)
 
 
 @app.route("/about")
@@ -64,6 +79,8 @@ def submit_contact():
         return jsonify({"error": "Message must be between 1 and 5000 characters."}), 400
 
     details = []
+    if data.get('audience') in ('business', 'nerd'):
+        details.append(f"Site audience: {data['audience']}")
     for key, label in [
         ("idea_type", "Idea type"),
         ("game_platforms", "Game platforms"),
