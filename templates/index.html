@@ -1,56 +1,44 @@
 {% extends 'base.html' %}
-{% block title %}VantaCore | Home{% endblock %}
+{% block title %}VantaCore | Choose Your World{% endblock %}
+{% block meta_description %}Software solutions or creative experiments? Choose the side of VantaCore you want to explore.{% endblock %}
 {% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">{% endblock %}
 {% block content %}
-<div class="page-home">
-<header class="hero-banner">
-    <img src="{{ url_for('static', filename='images/VantaCoreHero.png') }}" alt="Hero image" />
-  </header>
-
-  <div class="hero-text">
-    <h1>VANTACORE</h1>
-    <h2>From the void we build</h2>
+<section class="gateway" aria-labelledby="gateway-title">
+  <div class="gateway__intro">
+    <p class="eyebrow">VANTACORE / WELCOME TO THE VOID</p>
+    <h1 id="gateway-title">One curious wolf.<br><span>Two very different worlds.</span></h1>
+    <p>Here for serious software or gloriously nerdy experiments? Pick your path.</p>
   </div>
-
-  <section class="section">
-    <h3>About Us</h3>
-    <p>
-      With over a decade of experience in the IT world, I’ve spent the last ten years solving problems, optimizing systems, and building smart solutions—three of those years fueled more by coffee and late nights than sleep. At Vantacore, I channel that drive into cutting-edge development across AI, mobile platforms, and game design.
-
-      My passion lies in turning abstract ideas into functional, elegant code—whether that means creating AI that adapts to user behavior, crafting immersive mobile experiences, or prototyping the next generation of interactive games. Vantacore is where creativity meets computation, and I'm here to push both boundaries.
-    </p>
-  </section>
-
-  <section class="section">
-    <h2>Services</h2>
-    <div class="cards-grid">
-      <div class="card">
-        <div class="icon"><img src="{{ url_for('static', filename='images/ProductDev.png') }}" alt="Development Icon"></div>
-        <h3>Product Development</h3>
-        <p>Designing and building cutting-edge digital experiences.</p>
+  <div class="gateway__choices" aria-label="Choose your VantaCore experience">
+    <article class="world-card world-card--business" data-animation-scene="business-laptop">
+      <div class="world-card__scene" data-animation-slot="business" aria-hidden="true">
+        <img src="{{ url_for('static', filename='images/businessIcon.png') }}" alt="" loading="eager">
+        <span class="world-card__scene-label">SCENE 01 / THE WORKSTATION</span>
       </div>
-      <div class="card">
-        <div class="icon"><img src="{{ url_for('static', filename='images/Tech.png') }}" alt="Consulting Icon"></div>
-        <h3>Tech Consulting</h3>
-        <p>Strategic guidance tailored to your business goals.</p>
+      <div class="world-card__copy">
+        <p class="world-card__kicker">For teams, founders & collaborators</p>
+        <h2>I'm a <em>Business.</em></h2>
+        <p>Software engineering, SaaS, automation, and a structured look at what gets built.</p>
+        <a class="gateway-button" href="{{ url_for('business') }}" data-animation-trigger="enter-business">Enter Business <span aria-hidden="true">↗</span></a>
       </div>
+    </article>
+    <div class="gateway__wolfie" data-animation-slot="wolfie-idle" aria-hidden="true">
+      <img src="{{ url_for('static', filename='images/wolfMascot.png') }}" alt="">
+      <span>MEET WOLFIE</span>
     </div>
-  </section>
-
-  <section class="section">
-    <h2>Projects</h2>
-    <div class="cards-grid">
-      <div class="card">
-        <div class="icon"><img src="{{ url_for('static', filename='images/wolfshield.png') }}" alt="wolf and Shield"></div>
-        <h3>The Lost Adventurer</h3>
-        <p>An RPG-style game</p>
+    <article class="world-card world-card--nerd" data-animation-scene="nerd-barricade">
+      <div class="world-card__scene" data-animation-slot="nerd" aria-hidden="true">
+        <img src="{{ url_for('static', filename='images/wolfshield.png') }}" alt="" loading="eager">
+        <span class="world-card__scene-label">SCENE 02 / THE PLAYGROUND</span>
       </div>
-      <div class="card">
-        <div class="icon"><img src="{{ url_for('static', filename='images/wolfreact.png') }}" alt="wolf and react"></div>
-        <h3>React Workout App</h3>
-        <p>A workout app that uses React</p>
+      <div class="world-card__copy">
+        <p class="world-card__kicker">For gamers, builders & the curious</p>
+        <h2>I'm a <em>Fellow Nerd.</em></h2>
+        <p>Games, strange prototypes, AI experiments and whatever rabbit hole comes next.</p>
+        <a class="gateway-button" href="{{ url_for('nerd') }}" data-animation-trigger="enter-nerd">Enter Fellow Nerd <span aria-hidden="true">↗</span></a>
       </div>
-    </div>
-  </section>
-</div>
+    </article>
+  </div>
+  <p class="gateway__hint">The two paths work now. Interactive Wolfie animations can be added later.</p>
+</section>
 {% endblock %}
