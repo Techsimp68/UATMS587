@@ -3,9 +3,11 @@
 {% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/contact.css') }}">{% endblock %}
 {% block content %}
 <div class="page-contact">
-<h1 class="page-title">Contact Us</h1>
+<h1 class="page-title">{% if audience == 'business' %}Let's talk about your project{% elif audience == 'nerd' %}Say hello, fellow nerd{% else %}Contact Us{% endif %}</h1>
+  <p class="contact-intro">{% if audience == 'business' %}Tell us about the business challenge or tool you want to build.{% elif audience == 'nerd' %}Got a game idea or a coding rabbit hole? Drop a note.{% else %}Questions, project ideas and collaborations are welcome.{% endif %}</p>
 
   <form id="contactForm">
+    {% if audience %}<input type="hidden" name="audience" value="{{ audience }}">{% endif %}
     <div class="honeypot" aria-hidden="true"><label>Website<input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
     <label>Name:</label>
     <input type="text" name="name" required />
