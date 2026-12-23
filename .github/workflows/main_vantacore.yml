@@ -6,8 +6,6 @@ name: Build and deploy Python app to Azure Web App - VantaCore
 
 on:
   pull_request:
-    branches:
-      - main
   push:
     branches:
       - main
