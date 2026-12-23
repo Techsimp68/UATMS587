@@ -18,7 +18,7 @@ body.theme-nerd { background: #0c0717; color: #f9f2ff; }
 .nerd-projects__intro h2 em { font-style: normal; color: #d2a5fe; }
 .nerd-projects__intro > p:last-child { color: #c9b9d9; max-width: 630px; }
 .nerd-stack { display: grid; gap: 42px; padding-bottom: 55px; }
-.nerd-project { position: sticky; top: calc(92px + var(--stack-index) * 8px); min-height: 255px; padding: 26px; background: linear-gradient(135deg,#302043,#191127 72%); border: 1px solid #6b4b89; border-radius: 22px; box-shadow: 0 23px 46px #050408b8; }
+.nerd-project { position: sticky; top: var(--stack-top, 92px); min-height: 255px; padding: 26px; background: linear-gradient(135deg,#302043,#191127 72%); border: 1px solid #6b4b89; border-radius: 22px; box-shadow: 0 23px 46px #050408b8; }
 .nerd-project:nth-child(3n+2) { background: linear-gradient(135deg,#263048,#15172e 72%); border-color: #526f9d; }
 .nerd-project:nth-child(3n+3) { background: linear-gradient(135deg,#412742,#1c1428 72%); border-color: #92517e; }
 .nerd-project__index { color: #c7b1e2; font-size: .72rem; letter-spacing: .13em; font-weight: 750; text-transform: uppercase; }
