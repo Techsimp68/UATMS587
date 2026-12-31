@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" fill="none" role="img" aria-label="VantaCore — From the void we build">
+  <defs>
+    <linearGradient id="vcl-steel-l" x1="20" y1="10" x2="60" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="58%" stop-color="#9aa1b0" />
+      <stop offset="100%" stop-color="#3c404b" />
+    </linearGradient>
+    <linearGradient id="vcl-steel-r" x1="92" y1="10" x2="46" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d5d9e2" />
+      <stop offset="60%" stop-color="#6c7282" />
+      <stop offset="100%" stop-color="#22252e" />
+    </linearGradient>
+    <linearGradient id="vcl-ember" x1="56" y1="18" x2="56" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="28%" stop-color="#ff3b2f" />
+      <stop offset="100%" stop-color="#8a0f0f" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="vcl-horizon" x1="90" y1="0" x2="630" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff2e24" stop-opacity="0" />
+      <stop offset="28%" stop-color="#ff2e24" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="72%" stop-color="#ff2e24" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#ff2e24" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="vcl-plume" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#ff2e24" stop-opacity="0.34" />
+      <stop offset="60%" stop-color="#9e1414" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Soft crimson thruster glow in the void (100% transparent outer edges) -->
+  <ellipse cx="360" cy="70" rx="165" ry="62" fill="url(#vcl-plume)" />
+
+  <!-- Stealth V-wing emblem -->
+  <g transform="translate(304, 10)">
+    <path d="M12 8 L30 8 L56 64 L48 80 L12 8 Z" fill="url(#vcl-steel-l)" />
+    <path d="M100 8 L82 8 L56 64 L64 80 L100 8 Z" fill="url(#vcl-steel-r)" />
+    <path d="M56 14 L63 36 L56 90 L49 36 Z" fill="url(#vcl-ember)" />
+    <path d="M30 8 L56 64 L82 8" stroke="#ff3b2f" stroke-opacity="0.85" stroke-width="1.6" />
+  </g>
+
+  <!-- Brushed-silver & forged-crimson wordmark -->
+  <text
+    x="360"
+    y="148"
+    text-anchor="middle"
+    font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+    font-size="68"
+    font-weight="900"
+    letter-spacing="14"
+  >
+    <tspan fill="#f4f5f8">VANTA</tspan><tspan fill="#e63329">CORE</tspan>
+  </text>
+
+  <!-- Horizon line + tagline -->
+  <line x1="90" y1="168" x2="630" y2="168" stroke="url(#vcl-horizon)" stroke-width="1.8" />
+  <text
+    x="360"
+    y="194"
+    text-anchor="middle"
+    font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+    font-size="14"
+    font-weight="600"
+    letter-spacing="7.5"
+    fill="#c2c8d6"
+  >
+    FROM THE VOID WE BUILD
+  </text>
+</svg>

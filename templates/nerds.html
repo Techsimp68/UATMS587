@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block theme %}nerds{% endblock %}
+{% block title %}VantaCore | Fellow Nerds Lab{% endblock %}
+{% block description %}Where creativity meets code... and anime memes. Meet Wolfie and explore VantaCore's game dev and AI experiments.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <div>
+      <span class="eyebrow">Fellow Nerds · Dev Lab</span>
+      <h1>Where creativity meets code... and anime memes.</h1>
+      <p class="lead">
+        No suit-and-tie cage here. Just a goofy, anime-loving gamer with over a decade in IT turning late-night coffee into games, mobile apps, and weird AI experiments.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('get_projects') }}" class="btn btn-nerd">Launch Projects Galaxy</a>
+        <a href="{{ url_for('contact', mode='nerd') }}" class="btn btn-ghost">Pitch a Wild Idea</a>
+      </div>
+      <div class="audience-switch">
+        <span>Need the executive version for a stakeholder?</span>
+        <a href="{{ url_for('enter_persona', persona='business', next='home') }}">Switch to Business →</a>
+      </div>
+    </div>
+
+    <aside class="card-surface nerd-mascot-frame">
+      <img
+        src="{{ url_for('static', filename='images/wolfMascot.png') }}"
+        alt="Wolfie, the VantaCore mascot"
+        width="320"
+        height="320"
+      />
+      <h2>Meet Our Mascot: <span class="highlight-nerd">Wolfie*</span></h2>
+      <p>*Okay okay, we're still working on a better name. Suggestions welcome.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card-surface nerd-story-card">
+      <p>
+        Hey there! I'm the creator behind <span class="highlight-nerd">VantaCore</span> — a developer with over a decade of experience in IT and the last few years poured straight into turning lack of sleep into working code. My passions? <span class="highlight-pink">Game development</span>, <span class="highlight-nerd">mobile apps</span>, and exploring the cutting edge of <span class="highlight-pink">AI</span>... all with a controller nearby and an anime tab open.
+      </p>
+      <p>
+        VantaCore isn't your typical tech company. We're building a space where you can be yourself — whether you're a developer, artist, or just someone with an idea itching to come to life.
+      </p>
+      <p>
+        Let's talk games. Too many modern releases feel hollow, rushed, or like carbon copies of what came before. Remember the golden era? Unique mechanics, unforgettable characters, passion in every pixel? At VantaCore, we're setting out to bring that spirit back.
+      </p>
+      <p>
+        If you've ever said, &ldquo;I have a great idea for a game, but I don't know how to make it,&rdquo; then you're in the right place. <a class="nerd-inline-link" href="{{ url_for('contact', mode='nerd') }}">Reach out through our Contact page</a> — whether it's a mobile idle RPG, a VR rhythm slasher, or the next couch co-op classic.
+      </p>
+      <p>
+        Wolfie embodies everything we stand for — energy, creativity, and just the right amount of mischief. You'll find them all over the site, cheering you on or blasting a React-powered Kamehameha. We may not be a &ldquo;serious&rdquo; company... but we take your ideas — and fun — very seriously.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Lab Highlights</h2>
+      <p>A couple of Wolfie-approved builds — head to the planetary projects map to inspect every realm.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card-surface nerd-mini-card">
+        <img
+          src="{{ url_for('static', filename='images/wolfshield.png') }}"
+          alt="Wolfie holding a shield for The Lost Adventurer"
+          class="nerd-showcase-img"
+          width="84"
+          height="84"
+        />
+        <h3>The Lost Adventurer</h3>
+        <p>An RPG-style game project chasing that golden-era sense of discovery and charm.</p>
+      </article>
+
+      <article class="card-surface nerd-mini-card">
+        <img
+          src="{{ url_for('static', filename='images/wolfreact.png') }}"
+          alt="Wolfie powering up with React energy"
+          class="nerd-showcase-img"
+          width="84"
+          height="84"
+        />
+        <h3>React Workout App</h3>
+        <p>A workout companion built with React — leveling up IRL stats alongside dev skills.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card-surface cta-banner">
+      <div>
+        <h2>Got a game, AI companion, or weird tool idea?</h2>
+        <p>Drop it in the Idea Lab form — PC, console, mobile, or hobby passion projects all welcome.</p>
+      </div>
+      <a href="{{ url_for('contact', mode='nerd') }}" class="btn btn-nerd">Open Idea Form →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

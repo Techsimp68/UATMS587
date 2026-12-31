@@ -1,277 +1,164 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VantaCore | Projects</title>
-  <style>
-    body {
-      margin: 0;
-      background: url('../static/images/projectBackground.png') center/cover no-repeat fixed;
-      font-family: 'Courier New', monospace;
-      color: #fff;
-      position: relative;
-    }
+{% extends "base.html" %}
+{% block theme %}projects{% endblock %}
+{% block title %}VantaCore | Projects Orbit{% endblock %}
+{% block description %}Scroll through the VantaCore void to explore completed worlds, stations under construction, and derelict concepts.{% endblock %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/planets.css') }}" />
+{% endblock %}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: -1;
-    }
+{% block content %}
+{% set all_projects = [] %}
+{% for sector in sectors %}
+  {% for project in sector.projects %}
+    {% set stop_num = '%02d' % (all_projects|length + 1) %}
+    {% set _ = all_projects.append({
+      'id': project.id,
+      'title': project.title,
+      'status': project.status,
+      'status_key': project.status_key,
+      'stack': project.stack,
+      'description': project.description,
+      'moon_label': stop_num,
+      'body_type': project.body_type,
+      'image': project.image,
+      'image_alt': project.image_alt,
+      'url': project.get('url', ''),
+      'url_label': project.get('url_label', 'Open Project'),
+      'badge_note': project.get('badge_note', ''),
+      'realm': sector.realm,
+      'realm_id': sector.id,
+      'designation': sector.designation
+    }) %}
+  {% endfor %}
+{% endfor %}
 
-    .sticky-nav {
-      position: sticky;
-      top: 0;
-      background-color: #111c;
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.75rem 1rem;
-      z-index: 1000;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .nav-logo {
-      height: auto;
-      max-height: 100px;
-      max-width: 120px;
-      display: block;
-    }
-
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      cursor: pointer;
-    }
-
-    .menu-toggle span {
-      height: 3px;
-      width: 25px;
-      background: #f5f5f5;
-      margin: 4px 0;
-      transition: 0.3s ease;
-    }
-
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 1rem;
-      margin: 0;
-      padding: 0;
-    }
-
-    .nav-links a {
-      color: #f5f5f5;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 0.95rem;
-      transition: color 0.3s ease;
-    }
-
-    .nav-links a:hover {
-      color: #ff0033;
-    }
-
-    .page-title {
-      text-align: center;
-      margin-top: 60px;
-      font-size: 2rem;
-      color: #ff0033;
-    }
-
-    .projects-section {
-      padding: 40px;
-    }
-
-    .section-title {
-      color: #ff0033;
-      font-size: 1.5rem;
-      margin-bottom: 10px;
-      border-bottom: 1px solid #333;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 30px;
-      margin-top: 20px;
-    }
-
-    .project-card {
-      background-color: rgba(15, 15, 15, 0.95);
-      border-radius: 12px;
-      padding: 30px 20px;
-      border: 1px solid #333;
-      transition: all 0.3s ease;
-    }
-
-    .project-card:hover {
-      box-shadow: 0 0 15px #ff0033;
-      transform: scale(1.03);
-    }
-
-    .project-card h3 {
-      margin-bottom: 8px;
-      color: #ff0033;
-    }
-
-    .project-card .status {
-      color: #ffaa00;
-      font-size: 0.9rem;
-      font-style: italic;
-      margin-bottom: 10px;
-    }
-
-    .project-card p {
-      font-size: 0.9rem;
-      line-height: 1.5;
-      color: #ccc;
-    }
-
-    footer {
-      text-align: center;
-      padding: 40px 20px;
-      font-size: 0.85rem;
-      color: #888;
-    }
-
-    @media (max-width: 768px) {
-      .nav-links {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        background-color: #1e1e1e;
-        position: absolute;
-        top: 80px;
-        left: 0;
-        padding: 1rem;
-        z-index: 999;
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .menu-toggle {
-        display: flex;
-      }
-
-      .nav-logo {
-        max-height: 80px;
-      }
-
-      .page-title {
-        font-size: 1.5rem;
-        margin-top: 40px;
-      }
-
-      .section-title {
-        font-size: 1.25rem;
-      }
-
-      .project-card {
-        padding: 20px 15px;
-      }
-
-      .project-card p {
-        font-size: 0.85rem;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <nav class="sticky-nav">
-    <img src="../static/images/Vantacore.png" alt="Vantacore logo" class="nav-logo" />
-    <div class="menu-toggle" id="menuToggle">
-      <span></span>
-      <span></span>
-      <span></span>
+<section class="orbit-hero">
+  <div class="container orbit-hero-inner">
+    <span class="eyebrow">From the void we build{% if persona == 'business' and not show_all %} · Business Orbit{% elif persona == 'nerds' %} · Full Lab Galaxy{% endif %}</span>
+    <h1>VantaCore Projects</h1>
+    <p>Completed builds orbit as forged worlds. In-progress apps are orbital drydocks under construction. Planned concepts drift as wreckage waiting to be rebuilt.</p>
+    <div class="orbit-hero-actions">
+      <a href="#projects" class="btn btn-primary">Enter Orbit ↓</a>
+      <button type="button" class="btn btn-ghost" id="viewModeToggle" aria-pressed="false">Switch to Grid View</button>
+      {% if persona == 'business' and not show_all %}
+        <a href="{{ url_for('get_projects', view='all') }}" class="btn btn-ghost">Include Lab Builds</a>
+      {% elif persona == 'business' and show_all %}
+        <a href="{{ url_for('get_projects') }}" class="btn btn-ghost">Business Focus Only</a>
+      {% endif %}
     </div>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="/index">Home</a></li>
-      <li><a href="/Services">Services</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/contact">Contact</a></li>
-    </ul>
-  </nav>
+  </div>
+</section>
 
-  <h1 class="page-title">Our Projects</h1>
+<section
+  id="projects"
+  class="project-scroll"
+  data-project-scroll
+  data-total="{{ all_projects|length }}"
+  style="--node-count: {{ all_projects|length }};"
+  aria-label="VantaCore project orbit timeline"
+>
+  <div class="project-stage">
+    <div class="orbit-stars" aria-hidden="true"></div>
 
-  <!-- School Projects -->
-  <section class="projects-section">
-    <div class="section-title">School</div>
-    <div class="projects-grid">
-      <div class="project-card">
-        <h3>C++ Student Lookup Tool</h3>
-        <div class="status">(Completed)</div>
-        <p>College tool to look up students using C++.</p>
+    <div class="stage-copy">
+      <span class="stage-eyebrow" id="stageRealmLabel">Project Orbit</span>
+      <h2>Scroll the void</h2>
+      <p id="stageCounter">Stop 01 / {{ '%02d' % all_projects|length }} — Scroll or click any node on the right to jump.</p>
+    </div>
+
+    <div class="orbit-line" aria-hidden="true"></div>
+
+    <div class="orbit-nodes">
+      {% for project in all_projects %}
+        <article
+          class="project-node {% if loop.first %}is-active{% endif %}"
+          data-project-node
+          data-index="{{ loop.index0 }}"
+          data-realm="{{ project.realm }}"
+          data-realm-id="{{ project.realm_id }}"
+          data-status="{{ project.status }}"
+        >
+          <div class="project-body project-body--{{ project.body_type }}">
+            <img
+              src="{{ url_for('static', filename=project.image) }}"
+              alt="{{ project.image_alt }}"
+              class="world-station-img world-body-{{ project.body_type }}"
+              width="360"
+              height="360"
+              loading="{% if loop.index <= 2 %}eager{% else %}lazy{% endif %}"
+            />
+          </div>
+
+          <div class="project-card">
+            <div class="project-card-meta">
+              <span class="orbit-realm orbit-realm--{{ project.realm_id }}">{{ project.realm }}</span>
+              <span class="status status-{{ project.status_key }}">{{ project.status }}</span>
+              {% if project.badge_note %}
+                <span class="status status-subdomain">{{ project.badge_note }}</span>
+              {% endif %}
+            </div>
+            <h3>{{ project.title }}</h3>
+            <p class="project-desc">{{ project.description }}</p>
+            <div class="project-card-footer">
+              <span class="project-stack">{{ project.stack }}</span>
+              <div class="project-actions">
+                {% if project.url %}
+                  <a href="{{ project.url }}" class="project-ext-link" target="_blank" rel="noopener noreferrer">
+                    {{ project.url_label }} ↗
+                  </a>
+                {% endif %}
+                <a href="{{ url_for('contact', mode='business' if project.realm_id == 'professional' else 'nerd', project=project.id) }}" class="project-link">
+                  Ask about this build
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <nav class="orbit-rail" aria-label="Jump to project stop">
+      {% for project in all_projects %}
+        <button
+          type="button"
+          class="orbit-rail-dot {% if loop.first %}is-active{% endif %}"
+          data-jump-index="{{ loop.index0 }}"
+          aria-label="Jump to {{ project.title }}"
+          title="{{ project.moon_label }} · {{ project.title }}"
+        >
+          <span>{{ project.moon_label }}</span>
+        </button>
+      {% endfor %}
+    </nav>
+
+    <div class="stage-hud">
+      <div class="project-meter" aria-hidden="true">
+        <span></span>
       </div>
-      <div class="project-card">
-        <h3>Network Scanner</h3>
-        <div class="status">(Completed)</div>
-        <p>Tool to see active devices on network using Python.</p>
-      </div>
-      <div class="project-card">
-        <h3>Troubleshooting Assistant</h3>
-        <div class="status">(Completed)</div>
-        <p>Computer troubleshooting tool built in C#.</p>
+      <div class="hud-readout">
+        <span id="hudActiveTitle">{{ all_projects[0].title }}</span>
+        <span id="hudPercent">0%</span>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Professional Projects -->
-  <section class="projects-section">
-    <div class="section-title">Professional</div>
-    <div class="projects-grid">
-      <div class="project-card">
-        <h3>VantaCore Website</h3>
-        <div class="status">(Completed)</div>
-        <p>This website... duh.</p>
+<section class="section orbit-outro">
+  <div class="container">
+    <div class="card-surface cta-banner">
+      <div>
+        <h2>Ready for the next build?</h2>
+        <p>Pick your track — professional software delivery or a late-night game/AI experiment.</p>
       </div>
-      <div class="project-card">
-        <h3>SoloStack</h3>
-        <div class="status">(In Progress)</div>
-        <p>SaaS tool to help solo developers track income, taxes, and salary.</p>
-      </div>
-      <div class="project-card">
-        <h3>ForgeWell</h3>
-        <div class="status">(Planned)</div>
-        <p>SaaS fitness app with AI workout recommendations and tracking.</p>
+      <div class="hero-actions">
+        <a href="{{ url_for('contact', mode='business') }}" class="btn btn-biz">Business Inquiry</a>
+        <a href="{{ url_for('contact', mode='nerd') }}" class="btn btn-nerd">Pitch an Idea</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+{% endblock %}
 
-  <!-- Hobby Projects -->
-  <section class="projects-section">
-    <div class="section-title">Hobby</div>
-    <div class="projects-grid">
-      <div class="project-card">
-        <h3>AI Assistant</h3>
-        <div class="status">(In Progress)</div>
-        <p>Offline-first AI assistant with emotion, voice, and task support.</p>
-      </div>
-      <div class="project-card">
-        <h3>Snake (Rust)</h3>
-        <div class="status">(Completed)</div>
-        <p>Command line snake game written in Rust for learning purposes.</p>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    &copy; 2025 VantaCore. Forging Innovative Digital Solutions.
-  </footer>
-
-  <script>
-    const toggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    toggle.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-    });
-  </script>
-</body>
-</html>
+{% block extra_js %}
+  <script src="{{ url_for('static', filename='js/planets.js') }}"></script>
+{% endblock %}

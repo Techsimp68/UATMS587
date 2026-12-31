@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block theme %}business{% endblock %}
+{% block title %}VantaCore | Home — Business &amp; Clients{% endblock %}
+{% block description %}From the void we build — practical web platforms, AI tools, and IT consulting from VantaCore.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <div>
+      <span class="eyebrow">From the void we build · Business</span>
+      <h1>Software built to solve real operational problems.</h1>
+      <p class="lead">
+        Over a decade of hands-on IT experience, focused on dependable web platforms, applied AI workflows, and sharp technical consulting — deployed cleanly and ready to scale.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('business') }}" class="btn btn-biz">Explore Services</a>
+        <a href="{{ url_for('get_projects') }}" class="btn btn-ghost">View Projects Orbit</a>
+        <a href="{{ url_for('contact', mode='business') }}" class="btn btn-ghost">Contact</a>
+      </div>
+      <div class="audience-switch">
+        <span>Want the builder lab &amp; Wolfie side instead?</span>
+        <a href="{{ url_for('enter_persona', persona='nerds', next='home') }}">Switch to Fellow Nerds →</a>
+      </div>
+    </div>
+
+    <div class="card-surface biz-visual-panel">
+      <div class="biz-arch-card">
+        <div class="biz-arch-header">
+          <span>Command Overview</span>
+          <span class="biz-status-live">Systems Online</span>
+        </div>
+        <div class="biz-kpi-list">
+          <div class="biz-kpi">
+            <strong>10+ yrs</strong>
+            <span>IT Systems &amp; Diagnostics</span>
+          </div>
+          <div class="biz-kpi">
+            <strong>Full-Stack</strong>
+            <span>Python · Flask · Cloud · Azure</span>
+          </div>
+          <div class="biz-kpi">
+            <strong>Applied AI</strong>
+            <span>LLM Workflows · Voice · Tools</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Focused on Outcomes</h2>
+      <p>Skip the jargon. Here is where VantaCore adds the most leverage right now.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card-surface biz-card">
+        <span class="biz-card-icon">01</span>
+        <h3>Web &amp; SaaS Platforms</h3>
+        <p>Clean dashboards, internal apps, APIs, and Azure-deployed services built for long-term maintainability.</p>
+      </article>
+      <article class="card-surface biz-card">
+        <span class="biz-card-icon">02</span>
+        <h3>AI &amp; Automation</h3>
+        <p>Practical chatbots, offline-first assistants, and automated pipelines that remove repetitive manual work.</p>
+      </article>
+      <article class="card-surface biz-card">
+        <span class="biz-card-icon">03</span>
+        <h3>Advisory &amp; Prototypes</h3>
+        <p>Fast proof-of-concept builds, architecture guidance, and direct troubleshooting when systems get messy.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card-surface cta-banner">
+      <div>
+        <h2>Ready to map out your next build?</h2>
+        <p>Send over your goals, timeline, or bottleneck — no pitch deck required.</p>
+      </div>
+      <a href="{{ url_for('contact', mode='business') }}" class="btn btn-biz">Start a Project Inquiry →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
