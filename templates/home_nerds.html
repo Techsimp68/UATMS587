@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block theme %}nerds{% endblock %}
+{% block title %}VantaCore | Home — Fellow Nerds Lab{% endblock %}
+{% block description %}From the void we build — late-night game dev, AI experiments, and Wolfie's VantaCore dev lab.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <div>
+      <span class="eyebrow">From the void we build · Fellow Nerds</span>
+      <h1>Welcome to the void lab. Grab a controller.</h1>
+      <p class="lead">
+        No corporate fluff here — just coffee-fueled builds, golden-era game inspiration, offline AI experiments, orbital stations under construction, and Wolfie supervising from the hoodie.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('get_projects') }}" class="btn btn-nerd">Launch Projects Orbit</a>
+        <a href="{{ url_for('nerds') }}" class="btn btn-ghost">Read Lab &amp; Lore</a>
+        <a href="{{ url_for('contact', mode='nerd') }}" class="btn btn-ghost">Pitch an Idea</a>
+      </div>
+      <div class="audience-switch">
+        <span>Showing this to a boss or client?</span>
+        <a href="{{ url_for('enter_persona', persona='business', next='home') }}">Switch to Business Mode →</a>
+      </div>
+    </div>
+
+    <aside class="card-surface nerd-mascot-frame">
+      <img
+        src="{{ url_for('static', filename='images/wolfMascot.png') }}"
+        alt="Wolfie, the VantaCore mascot"
+        width="260"
+        height="260"
+      />
+      <h2>Active Overseer: <span class="highlight-nerd">Wolfie</span></h2>
+      <p>Keeping morale high and compiler errors mildly terrified.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Current Lab Coordinates</h2>
+      <p>Completed builds become full worlds. In-progress projects are orbital drydocks being welded together.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card-surface nerd-mini-card">
+        <img src="{{ url_for('static', filename='images/wolfshield.png') }}" alt="" class="nerd-showcase-img" width="76" height="76" />
+        <h3>The Lost Adventurer</h3>
+        <p>RPG mechanics aiming back at the golden era of unforgettable games.</p>
+      </article>
+      <article class="card-surface nerd-mini-card">
+        <img src="{{ url_for('static', filename='images/wolfreact.png') }}" alt="" class="nerd-showcase-img" width="76" height="76" />
+        <h3>React Workout App</h3>
+        <p>Leveling up real-life stats with React — training arc active.</p>
+      </article>
+      <article class="card-surface nerd-mini-card">
+        <span class="biz-card-icon" style="margin: 0 auto 0.85rem;">AI</span>
+        <h3>Offline AI Assistant</h3>
+        <p>Emotion, voice, local models, and late-night experiments in progress.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card-surface cta-banner">
+      <div>
+        <h2>Got a wild game or app idea stuck in your head?</h2>
+        <p>Drop it in the Idea Lab — hobby passion projects and big concepts are both welcome.</p>
+      </div>
+      <a href="{{ url_for('contact', mode='nerd') }}" class="btn btn-nerd">Open Idea Lab →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

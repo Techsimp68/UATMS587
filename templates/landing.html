@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="landing" data-persona="landing">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VantaCore — From the Void We Build</title>
+  <meta name="description" content="Choose your purpose to enter VantaCore: Business & Client Engineering or Fellow Nerds Lab." />
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/vantacore-mark.svg') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}" />
+  <style>
+    :root {
+      --void-photo: url("{{ url_for('static', filename='images/void_backdrop.jpg') }}");
+    }
+  </style>
+</head>
+<body class="landing-body">
+  <div class="void-photo" aria-hidden="true"></div>
+  <div class="void-nebula" aria-hidden="true"></div>
+  <div class="void-stars" aria-hidden="true"></div>
+
+  <main class="landing-screen">
+    <div class="landing-inner">
+      <div class="landing-brand">
+        <img
+          src="{{ url_for('static', filename='images/vantacore-lockup.svg') }}"
+          alt="VantaCore — From the void we build"
+          class="landing-logo"
+          width="600"
+          height="175"
+        />
+        <p class="landing-prompt">Select your destination. Every page adapts to the path you choose.</p>
+      </div>
+
+      <div class="portal-grid">
+        <a href="{{ url_for('enter_persona', persona='business') }}" class="portal-card portal-business">
+          <div class="portal-top">
+            <div class="portal-card-head">
+              <div>
+                <span class="portal-tag">01 · Executive</span>
+                <h2>Business &amp; Clients</h2>
+              </div>
+              <img
+                src="{{ url_for('static', filename='images/businessIcon.png') }}"
+                alt=""
+                class="portal-thumb"
+                width="82"
+                height="82"
+              />
+            </div>
+            <p>
+              Enter the focused client experience — clean architecture, web platforms, AI workflows, technical consulting, and reliable delivery.
+            </p>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-hint">Sets site to Business mode</span>
+            <span class="btn btn-biz">Enter →</span>
+          </div>
+        </a>
+
+        <a href="{{ url_for('enter_persona', persona='nerds') }}" class="portal-card portal-nerds">
+          <div class="portal-top">
+            <div class="portal-card-head">
+              <div>
+                <span class="portal-tag">02 · Builder Lab</span>
+                <h2>Fellow Nerds</h2>
+              </div>
+              <img
+                src="{{ url_for('static', filename='images/wolfMascot.png') }}"
+                alt=""
+                class="portal-thumb"
+                width="82"
+                height="82"
+              />
+            </div>
+            <p>
+              Enter the unfiltered dev lab — indie game dev, Wolfie, late-night AI experiments, orbital station builds, and wild idea pitches.
+            </p>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-hint">Sets site to Nerd Lab mode</span>
+            <span class="btn btn-nerd">Enter →</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="landing-foot">
+        <a href="{{ url_for('enter_persona', persona='business', next='get_projects') }}">Skip straight to Projects Orbit →</a>
+      </div>
+    </div>
+
+    <!--
+      Future Wolfie Animation Stage:
+      Swap wolfMascot.png below for an animated WebP/APNG, Lottie <dotlottie-player>,
+      Rive canvas, or CSS sprite sheet. Update data-wolfie-state ("idle" | "wave" | "hover")
+      to drive transitions when ready.
+    -->
+    <div class="wolfie-stage" id="wolfieStage" data-wolfie-state="idle" aria-hidden="true">
+      <div class="wolfie-glow"></div>
+      <img
+        src="{{ url_for('static', filename='images/wolfMascot.png') }}"
+        alt=""
+        class="wolfie-actor"
+        width="132"
+        height="132"
+      />
+    </div>
+  </main>
+</body>
+</html>

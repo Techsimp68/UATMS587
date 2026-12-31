@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block theme %}business{% endblock %}
+{% block title %}VantaCore | Business Solutions &amp; Services{% endblock %}
+{% block description %}Engineering, consulting, web platforms, and AI integration services from VantaCore.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <div>
+      <span class="eyebrow">Business &amp; Client Services</span>
+      <h1>Practical engineering for ambitious ideas.</h1>
+      <p class="lead">
+        Backed by over a decade in IT solving real operational bottlenecks, VantaCore designs and ships dependable software, AI-assisted tools, and interactive experiences tailored to your goals.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('contact', mode='business') }}" class="btn btn-biz">Start a Project Inquiry</a>
+        <a href="{{ url_for('get_projects') }}" class="btn btn-ghost">View Projects</a>
+      </div>
+      <div class="audience-switch">
+        <span>Looking for the dev lab &amp; Wolfie?</span>
+        <a href="{{ url_for('enter_persona', persona='nerds', next='home') }}">Switch to Fellow Nerds →</a>
+      </div>
+    </div>
+
+    <div class="card-surface biz-visual-panel">
+      <div class="biz-arch-card">
+        <div class="biz-arch-header">
+          <span>System Delivery Architecture</span>
+          <span class="biz-status-live">Production Ready</span>
+        </div>
+        <svg class="biz-arch-svg" viewBox="0 0 420 220" fill="none" role="img" aria-label="VantaCore engineering pipeline connecting Discovery, Architecture, Build, and Azure Deployment">
+          <defs>
+            <linearGradient id="arch-line" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff5140" />
+              <stop offset="100%" stop-color="#7a2cff" />
+            </linearGradient>
+          </defs>
+          <!-- Subtle grid connectors -->
+          <path d="M90 66 H170 L210 108 H250 L330 66" stroke="url(#arch-line)" stroke-width="2" stroke-opacity="0.7" />
+          <path d="M90 158 H170 L210 116 H250 L330 158" stroke="url(#arch-line)" stroke-width="2" stroke-opacity="0.5" />
+          <circle cx="210" cy="112" r="34" fill="#111423" stroke="url(#arch-line)" stroke-width="2" />
+          <circle cx="210" cy="112" r="24" fill="rgba(255,81,64,0.12)" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+          <text x="210" y="110" text-anchor="middle" fill="#f4f5f8" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="1">CORE</text>
+          <text x="210" y="123" text-anchor="middle" fill="#9aa2b8" font-family="monospace" font-size="8">API · AI</text>
+
+          <!-- Left Nodes -->
+          <rect x="16" y="42" width="110" height="46" rx="10" fill="#101320" stroke="rgba(255,255,255,0.14)" />
+          <text x="71" y="62" text-anchor="middle" fill="#f4f5f8" font-family="Inter, sans-serif" font-size="11" font-weight="700">Discovery</text>
+          <text x="71" y="77" text-anchor="middle" fill="#8e96ad" font-family="monospace" font-size="8.5">Scope &amp; Goals</text>
+
+          <rect x="16" y="134" width="110" height="46" rx="10" fill="#101320" stroke="rgba(255,255,255,0.14)" />
+          <text x="71" y="154" text-anchor="middle" fill="#f4f5f8" font-family="Inter, sans-serif" font-size="11" font-weight="700">Systems</text>
+          <text x="71" y="169" text-anchor="middle" fill="#8e96ad" font-family="monospace" font-size="8.5">IT &amp; Workflow</text>
+
+          <!-- Right Nodes -->
+          <rect x="294" y="42" width="110" height="46" rx="10" fill="#101320" stroke="rgba(255,81,64,0.4)" />
+          <text x="349" y="62" text-anchor="middle" fill="#f4f5f8" font-family="Inter, sans-serif" font-size="11" font-weight="700">Web Apps</text>
+          <text x="349" y="77" text-anchor="middle" fill="#ff9e94" font-family="monospace" font-size="8.5">Flask · Cloud</text>
+
+          <rect x="294" y="134" width="110" height="46" rx="10" fill="#101320" stroke="rgba(122,44,255,0.45)" />
+          <text x="349" y="154" text-anchor="middle" fill="#f4f5f8" font-family="Inter, sans-serif" font-size="11" font-weight="700">Azure CI/CD</text>
+          <text x="349" y="169" text-anchor="middle" fill="#c4b5fd" font-family="monospace" font-size="8.5">OIDC · Health</text>
+        </svg>
+      </div>
+      <div class="biz-stat-row">
+        <div class="biz-stat">
+          <strong>10+ yrs</strong>
+          <span>IT Experience</span>
+        </div>
+        <div class="biz-stat">
+          <strong>Full-Stack</strong>
+          <span>Web &amp; APIs</span>
+        </div>
+        <div class="biz-stat">
+          <strong>AI Ready</strong>
+          <span>LLM &amp; Tools</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Core Capabilities</h2>
+      <p>Clear deliverables designed to move from rough concept to deployed software without unnecessary overhead.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card-surface biz-card">
+        <span class="biz-card-icon">01</span>
+        <h3>Web &amp; Software Engineering</h3>
+        <p>SaaS dashboards, Flask/Python web applications, internal tooling, REST APIs, and workflow automation built for maintainability and Azure-ready deployment.</p>
+        <div class="biz-meta-tags">
+          <span>Python / Flask</span>
+          <span>SaaS</span>
+          <span>Automation</span>
+          <span>Azure</span>
+        </div>
+      </article>
+
+      <article class="card-surface biz-card">
+        <span class="biz-card-icon">02</span>
+        <h3>AI &amp; Simulation Systems</h3>
+        <p>Practical AI integrations, chatbots, ONNX/LLM-powered workflows, local assistants, and speech interfaces that solve concrete user problems.</p>
+        <div class="biz-meta-tags">
+          <span>LLM Tooling</span>
+          <span>Chatbots</span>
+          <span>Voice Tech</span>
+          <span>ONNX</span>
+        </div>
+      </article>
+
+      <article class="card-surface biz-card">
+        <span class="biz-card-icon">03</span>
+        <h3>Product Development &amp; Games</h3>
+        <p>Rapid MVPs, interactive experiences, custom game mechanics, and prototype builds that help validate concepts before full-scale investment.</p>
+        <div class="biz-meta-tags">
+          <span>Prototyping</span>
+          <span>Interactive UX</span>
+          <span>Game Systems</span>
+        </div>
+      </article>
+
+      <article class="card-surface biz-card">
+        <span class="biz-card-icon">04</span>
+        <h3>Technical Consulting</h3>
+        <p>Architecture reviews, systems troubleshooting, modernization plans, and hands-on problem solving grounded in years of production IT support.</p>
+        <div class="biz-meta-tags">
+          <span>Systems Design</span>
+          <span>Diagnostics</span>
+          <span>Strategy</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="terminal-strip" aria-live="off">
+      <span id="bizStatusText">&gt; Initializing VantaCore Services...<br>&gt; Systems online: Web &amp; Software, AI &amp; Simulation, Games &amp; Tools, Consulting.<br>&gt; Ready for project briefing.</span><span class="cursor" aria-hidden="true">█</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <h2>How Engagements Work</h2>
+      <p>Straightforward milestones so you always know what is being built and why.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card-surface process-step">
+        <span class="step-num">STEP 01 · DISCOVERY</span>
+        <h3>Align on the real problem</h3>
+        <p>Share goals, target users, constraints, and rough timeline. We separate must-haves from nice-to-haves early.</p>
+      </article>
+      <article class="card-surface process-step">
+        <span class="step-num">STEP 02 · BUILD &amp; ITERATE</span>
+        <h3>Ship working slices fast</h3>
+        <p>You see functional progress in short cycles with clean code, transparent trade-offs, and direct communication.</p>
+      </article>
+      <article class="card-surface process-step">
+        <span class="step-num">STEP 03 · DEPLOY &amp; HANDOFF</span>
+        <h3>Production ready</h3>
+        <p>Cloud deployment, health checks, documentation, and practical next steps so your team can run with confidence.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card-surface cta-banner">
+      <div>
+        <h2>Ready to build something solid?</h2>
+        <p>Tell us about your project, timeline, and goals — we will follow up directly.</p>
+      </div>
+      <a href="{{ url_for('contact', mode='business') }}" class="btn btn-biz">Request a Consultation</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

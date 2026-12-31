@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+{% set active_persona = persona if persona in ('business', 'nerds') else 'business' %}
+<html lang="en" data-theme="{% block theme %}{{ active_persona }}{% endblock %}" data-persona="{{ active_persona }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}VantaCore{% endblock %}</title>
+  <meta name="description" content="{% block description %}VantaCore — From the void we build.{% endblock %}" />
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/vantacore-mark.svg') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}" />
+  {% block extra_css %}{% endblock %}
+  <style>
+    :root {
+      --void-photo: url("{{ url_for('static', filename='images/void_backdrop.jpg') }}");
+    }
+  </style>
+</head>
+<body>
+  <div class="void-photo" aria-hidden="true"></div>
+  <div class="void-nebula" aria-hidden="true"></div>
+  <div class="void-stars" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="{{ url_for('home') }}" class="brand-link" aria-label="VantaCore home">
+        <img
+          src="{{ url_for('static', filename='images/vantacore-mark.svg') }}"
+          alt=""
+          class="brand-logo"
+          width="36"
+          height="36"
+        />
+        <span class="brand-name">VANTA<span class="brand-accent">CORE</span></span>
+        <span class="persona-chip persona-chip--{{ active_persona }}">
+          {% if active_persona == 'nerds' %}Lab{% else %}Biz{% endif %}
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="navLinks"
+        aria-label="Toggle navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li>
+          <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Home</a>
+        </li>
+        {% if active_persona == 'nerds' %}
+          <li>
+            <a href="{{ url_for('nerds') }}" {% if request.endpoint == 'nerds' %}aria-current="page"{% endif %}>Lab &amp; Lore</a>
+          </li>
+        {% else %}
+          <li>
+            <a href="{{ url_for('business') }}" {% if request.endpoint == 'business' %}aria-current="page"{% endif %}>Services</a>
+          </li>
+        {% endif %}
+        <li>
+          <a href="{{ url_for('get_projects') }}" {% if request.endpoint == 'get_projects' %}aria-current="page"{% endif %}>Projects</a>
+        </li>
+        <li>
+          <a href="{{ url_for('landing') }}" class="nav-switch" title="Return to entry screen to switch persona">Switch Mode</a>
+        </li>
+        <li>
+          <a href="{{ url_for('contact') }}" class="nav-cta" {% if request.endpoint == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>VANTA<span class="brand-accent">CORE</span></strong>
+        <span>From the void we build.</span>
+      </div>
+      <div class="footer-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        {% if active_persona == 'nerds' %}
+          <a href="{{ url_for('nerds') }}">Lab &amp; Lore</a>
+          <a href="{{ url_for('enter_persona', persona='business', next='home') }}">Business View</a>
+        {% else %}
+          <a href="{{ url_for('business') }}">Services</a>
+          <a href="{{ url_for('enter_persona', persona='nerds', next='home') }}">Fellow Nerds View</a>
+        {% endif %}
+        <a href="{{ url_for('get_projects') }}">Projects</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('landing') }}">Entry Screen</a>
+      </div>
+      <p class="footer-copy">&copy; {{ current_year }} VantaCore. Forging Innovative Digital Solutions.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/site.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

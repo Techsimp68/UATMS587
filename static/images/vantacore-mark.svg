@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" role="img" aria-label="VantaCore emblem">
+  <defs>
+    <linearGradient id="vc-blade-l" x1="12" y1="12" x2="54" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f4f5f8" />
+      <stop offset="60%" stop-color="#8b92a1" />
+      <stop offset="100%" stop-color="#3f4450" />
+    </linearGradient>
+    <linearGradient id="vc-blade-r" x1="84" y1="12" x2="42" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d4d8e2" />
+      <stop offset="62%" stop-color="#6a7180" />
+      <stop offset="100%" stop-color="#272a33" />
+    </linearGradient>
+    <linearGradient id="vc-thrust" x1="48" y1="28" x2="48" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="28%" stop-color="#ff4d3d" />
+      <stop offset="100%" stop-color="#9e1414" stop-opacity="0.15" />
+    </linearGradient>
+  </defs>
+
+  <!-- Frameless stealth-ship V forged from the void (no box, no purple) -->
+  <path d="M12 16 L29 16 L48 64 L41 79 L12 16 Z" fill="url(#vc-blade-l)" />
+  <path d="M84 16 L67 16 L48 64 L55 79 L84 16 Z" fill="url(#vc-blade-r)" />
+  <!-- Crimson thruster chevron / core -->
+  <path d="M48 22 L54 40 L48 86 L42 40 Z" fill="url(#vc-thrust)" />
+  <!-- Razor highlight along inner wings -->
+  <path d="M29 16 L48 64 L67 16" stroke="#ff4536" stroke-opacity="0.85" stroke-width="1.6" />
+</svg>

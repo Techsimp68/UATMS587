@@ -1,284 +1,285 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact VantaCore</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Courier New', monospace;
-      background-color: #0b0b0f;
-      color: #fff;
-    }
+{% extends "base.html" %}
+{% block theme %}{% if mode == 'nerd' %}nerds{% else %}business{% endif %}{% endblock %}
+{% block title %}VantaCore | {% if mode == 'nerd' %}Idea Lab{% else %}Business Inquiry{% endif %}{% endblock %}
+{% block description %}Contact VantaCore — tailored intake for Business inquiries and Fellow Nerds idea pitches.{% endblock %}
 
-    header {
-      padding: 20px;
-      background-color: #111;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #333;
-    }
+{% block content %}
+<section class="container contact-shell">
+  <div class="contact-header">
+    <span class="eyebrow">
+      {% if mode == 'nerd' %}Fellow Nerds · Idea Lab{% else %}Business &amp; Clients{% endif %}
+    </span>
+    <h1>
+      {% if mode == 'nerd' %}Pitch Your Idea{% else %}Start a Business Inquiry{% endif %}
+    </h1>
+    <p>
+      {% if mode == 'nerd' %}
+        Got a game concept, AI companion, or weird build idea? Drop it below — we check everything live as you type.
+      {% else %}
+        Share your scope, timeline, and goals. We'll respond directly with pragmatic next steps.
+      {% endif %}
+    </p>
 
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
+    <div class="mode-pills" role="navigation" aria-label="Choose contact form">
+      <a href="{{ url_for('contact', mode='business', project=selected_project.id if selected_project else None) }}" class="{% if mode != 'nerd' %}is-active{% endif %}">Business Inquiry</a>
+      <a href="{{ url_for('contact', mode='nerd', project=selected_project.id if selected_project else None) }}" class="{% if mode == 'nerd' %}is-active{% endif %}">Fellow Nerds / Idea Lab</a>
+    </div>
+  </div>
 
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
-
-    nav a:hover {
-      color: #ff0033;
-    }
-
-    .page-title {
-      text-align: center;
-      margin: 40px 0 20px;
-      font-size: 2rem;
-      color: #ff0033;
-    }
-
-    form {
-      max-width: 800px;
-      margin: auto;
-      background-color: #1a1a1a;
-      padding: 2rem;
-      border-radius: 12px;
-      box-shadow: 0 0 15px rgba(255, 0, 51, 0.3);
-    }
-
-    label {
-      display: block;
-      margin-top: 1rem;
-      font-weight: bold;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 0.75rem;
-      margin-top: 0.3rem;
-      background-color: #0f0f0f;
-      color: #fff;
-      border: 1px solid #444;
-      border-radius: 6px;
-      font-size: 1rem;
-    }
-
-    textarea {
-      resize: vertical;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: #ff0033;
-      box-shadow: 0 0 8px 2px rgba(255, 0, 51, 0.7);
-    }
-
-    .checkbox-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 0.5rem;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    button[type="submit"] {
-      background-color: #ff0033;
-      border: none;
-      padding: 0.9rem 1.5rem;
-      color: white;
-      font-weight: bold;
-      border-radius: 6px;
-      cursor: pointer;
-      margin-top: 1.5rem;
-      font-size: 1rem;
-      width: 100%;
-    }
-
-    button[type="submit"]:hover {
-      background-color: #cc002a;
-    }
-
-    .message-success {
-      text-align: center;
-      padding: 1rem;
-      font-size: 1rem;
-      color: #00ff99;
-    }
-
-    .message-error {
-      text-align: center;
-      padding: 1rem;
-      font-size: 1rem;
-      color: #ff0033;
-    }
-
-    @media (max-width: 600px) {
-      form { padding: 1rem; }
-      .page-title { font-size: 1.5rem; }
-    }
-    @media (max-width: 768px) {
-  #ideaCheckbox,
-  #ideaCheckbox + label,
-  #ideaSection {
-    display: none !important;
-  }
-}
-
-  </style>
-</head>
-<body>
-
-  <header>
-    <div>VANTACORE</div>
-    <nav>
-      <a href="/index">Home</a>
-      <a href="/about">About</a>
-      <a href="/Services">Services</a>
-      <a href="/projects">Projects</a>
-    </nav>
-  </header>
-
-  <h1 class="page-title">Contact Us</h1>
-
-  <form id="contactForm">
-    <label>Name:</label>
-    <input type="text" name="name" required />
-
-    <label>Email:</label>
-    <input type="email" name="email" required />
-
-    <label>Message:</label>
-    <textarea name="message" rows="4" required></textarea>
-
-    <div class="checkbox-group">
-      <label><input type="checkbox" id="ideaCheckbox" /> I have an idea I want to bring to life</label>
+  <!-- Form Card -->
+  <form id="contactForm" class="card-surface contact-form" novalidate data-mode="{{ mode or 'business' }}" data-submit-url="{{ url_for('submit_contact') }}">
+    <input type="hidden" name="audience" value="{{ 'nerd' if mode == 'nerd' else 'business' }}" />
+    <!-- Anti-spam honeypot field (hidden from users and assistive tech) -->
+    <div class="honeypot-field" aria-hidden="true">
+      <label for="website">Leave this blank</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
     </div>
 
-    <div id="ideaSection" class="hidden">
-      <label>Type:</label>
-      <select id="ideaType" name="idea_type">
-        <option value="">--Select--</option>
-        <option value="Game">Game</option>
-        <option value="Application">Application</option>
-      </select>
-
-      <div id="gameFields" class="hidden">
-        <label>Console:</label>
-        <div class="checkbox-group">
-          <label><input type="checkbox" name="game_platforms" value="PC" /> PC</label>
-          <label><input type="checkbox" name="game_platforms" value="Xbox" /> Xbox</label>
-          <label><input type="checkbox" name="game_platforms" value="PlayStation" /> PlayStation</label>
-          <label><input type="checkbox" name="game_platforms" value="Mobile" /> Mobile</label>
+    {% if selected_project %}
+      <input type="hidden" name="project" value="{{ selected_project.id }}" />
+      <div class="project-context-card">
+        <div class="project-context-main">
+          <span class="project-context-label">Asking about build</span>
+          <strong>{{ selected_project.title }}</strong>
+          <span class="project-context-meta">{{ selected_project.realm }} · {{ selected_project.status }} · {{ selected_project.stack }}</span>
         </div>
+        <a href="{{ url_for('contact', mode=mode) }}" class="project-context-clear">Clear</a>
+      </div>
+    {% endif %}
 
-        <label>Timeframe:</label>
-        <input type="text" name="game_timeframe" />
-
-        <label>Budget:</label>
-        <select name="game_budget">
-          <option value="">--Select--</option>
-          <option value="$0 – Hobby Passion Project">$0 – Hobby Passion Project</option>
-          <option value="$1,000 – $5,000">$1,000 – $5,000</option>
-          <option value="$5,000 – $15,000">$5,000 – $15,000</option>
-          <option value="$15,000+">$15,000+</option>
-        </select>
-
-        <label>Game Idea:</label>
-        <textarea name="game_idea" rows="3"></textarea>
+    <!-- Core Identity Row -->
+    <div class="form-row-2">
+      <div class="field" data-field="name">
+        <label for="contactName">{% if mode == 'nerd' %}Name or Handle{% else %}Full Name{% endif %} <span class="req-mark" aria-hidden="true">*</span></label>
+        <input
+          type="text"
+          id="contactName"
+          name="name"
+          autocomplete="name"
+          enterkeyhint="next"
+          aria-describedby="nameError"
+          required
+          minlength="2"
+        />
+        <span class="field-error" id="nameError" aria-live="polite"></span>
       </div>
 
-      <div id="appFields" class="hidden">
-        <label>Target Platforms:</label>
-        <div class="checkbox-group">
-          <label><input type="checkbox" name="app_platforms" value="Windows" /> Windows</label>
-          <label><input type="checkbox" name="app_platforms" value="Mac" /> Mac</label>
-          <label><input type="checkbox" name="app_platforms" value="Linux" /> Linux</label>
-          <label><input type="checkbox" name="app_platforms" value="Google Play" /> Google Play</label>
-          <label><input type="checkbox" name="app_platforms" value="Apple Store" /> Apple Store</label>
-        </div>
-
-        <label>What problem does the app solve?</label>
-        <textarea name="app_problem" rows="3"></textarea>
-
-        <label>Budget:</label>
-        <select name="app_budget">
-          <option value="">--Select--</option>
-          <option value="$5,000 – $10,000">$5,000 – $10,000</option>
-          <option value="$10,000 – $25,000">$10,000 – $25,000</option>
-          <option value="$25,000+">$25,000+</option>
-        </select>
-
-        <label>Application Details:</label>
-        <textarea name="app_details" rows="3"></textarea>
+      <div class="field" data-field="email">
+        <label for="contactEmail">{% if mode == 'nerd' %}Email{% else %}Work Email{% endif %} <span class="req-mark" aria-hidden="true">*</span></label>
+        <input
+          type="email"
+          id="contactEmail"
+          name="email"
+          autocomplete="email"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="next"
+          aria-describedby="emailError"
+          required
+        />
+        <span class="field-error" id="emailError" aria-live="polite"></span>
       </div>
     </div>
 
-    <button type="submit">Submit</button>
-    <div id="formStatus"></div>
+    {% if mode != 'nerd' %}
+      <!-- Business-Specific Intake Fields -->
+      <div class="form-row-2">
+        <div class="field">
+          <label for="company">Company / Team <span class="optional-tag">(Optional)</span></label>
+          <input type="text" id="company" name="company" autocomplete="organization" enterkeyhint="next" />
+        </div>
+
+        <div class="field">
+          <label for="serviceNeeded">Service Needed</label>
+          <select id="serviceNeeded" name="service_needed">
+            <option value="">-- Select a service --</option>
+            <option value="Web & SaaS Engineering">Web &amp; SaaS Engineering</option>
+            <option value="AI & Automation">AI &amp; Automation</option>
+            <option value="Tech Consulting">Tech Consulting</option>
+            <option value="Product Prototype">Product Prototype / MVP</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="bizTimeline">Target Timeline</label>
+          <select id="bizTimeline" name="biz_timeline">
+            <option value="">-- Flexible --</option>
+            <option value="ASAP">ASAP</option>
+            <option value="1–3 months">1–3 months</option>
+            <option value="3–6 months">3–6 months</option>
+            <option value="Just exploring">Just exploring</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="bizBudget">Estimated Budget <span class="optional-tag">(Optional)</span></label>
+          <select id="bizBudget" name="biz_budget">
+            <option value="">-- Not sure yet --</option>
+            <option value="Under $5,000">Under $5,000</option>
+            <option value="$5,000 – $15,000">$5,000 – $15,000</option>
+            <option value="$15,000 – $30,000">$15,000 – $30,000</option>
+            <option value="$30,000+">$30,000+</option>
+          </select>
+        </div>
+      </div>
+    {% else %}
+      <!-- Fellow Nerds / Idea Lab Pitch Picker -->
+      <fieldset class="contact-fieldset">
+        <legend>What are we talking about?</legend>
+        <div class="pitch-radio-row">
+          <label class="pitch-chip">
+            <input type="radio" name="idea_type" value="General" checked />
+            <span>Collab / Say Hi</span>
+          </label>
+          <label class="pitch-chip">
+            <input type="radio" name="idea_type" value="Game" />
+            <span>Game Idea</span>
+          </label>
+          <label class="pitch-chip">
+            <input type="radio" name="idea_type" value="Application" />
+            <span>App / Tool Idea</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div id="gameFields" class="idea-panel hidden">
+        <fieldset class="contact-fieldset">
+          <legend>Target Platforms</legend>
+          <div class="checkbox-row">
+            <label class="checkbox-option" for="gamePc"><input type="checkbox" id="gamePc" name="game_platforms" value="PC" /><span>PC</span></label>
+            <label class="checkbox-option" for="gameXbox"><input type="checkbox" id="gameXbox" name="game_platforms" value="Xbox" /><span>Xbox</span></label>
+            <label class="checkbox-option" for="gamePs"><input type="checkbox" id="gamePs" name="game_platforms" value="PlayStation" /><span>PlayStation</span></label>
+            <label class="checkbox-option" for="gameMobile"><input type="checkbox" id="gameMobile" name="game_platforms" value="Mobile" /><span>Mobile</span></label>
+          </div>
+        </fieldset>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="gameTimeframe">Rough Timeframe</label>
+            <input type="text" id="gameTimeframe" name="game_timeframe" placeholder="e.g., weekend jam, 6 months" />
+          </div>
+          <div class="field">
+            <label for="gameBudget">Budget Range</label>
+            <select id="gameBudget" name="game_budget">
+              <option value="">-- Select --</option>
+              <option value="$0 – Hobby Passion Project">$0 – Hobby Passion Project</option>
+              <option value="$1,000 – $5,000">$1,000 – $5,000</option>
+              <option value="$5,000 – $15,000">$5,000 – $15,000</option>
+              <option value="$15,000+">$15,000+</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="gameIdea">Pitch the Core Hook</label>
+          <textarea id="gameIdea" name="game_idea" rows="3" placeholder="Genre, vibe, what makes it unforgettable..."></textarea>
+        </div>
+      </div>
+
+      <div id="appFields" class="idea-panel hidden">
+        <fieldset class="contact-fieldset">
+          <legend>Target Platforms</legend>
+          <div class="checkbox-row">
+            <label class="checkbox-option" for="appWin"><input type="checkbox" id="appWin" name="app_platforms" value="Windows" /><span>Windows</span></label>
+            <label class="checkbox-option" for="appMac"><input type="checkbox" id="appMac" name="app_platforms" value="Mac" /><span>Mac</span></label>
+            <label class="checkbox-option" for="appLinux"><input type="checkbox" id="appLinux" name="app_platforms" value="Linux" /><span>Linux</span></label>
+            <label class="checkbox-option" for="appGplay"><input type="checkbox" id="appGplay" name="app_platforms" value="Google Play" /><span>Google Play</span></label>
+            <label class="checkbox-option" for="appApple"><input type="checkbox" id="appApple" name="app_platforms" value="Apple Store" /><span>Apple Store</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="appProblem">What problem does it solve?</label>
+          <textarea id="appProblem" name="app_problem" rows="2"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="appBudget">Budget Range</label>
+          <select id="appBudget" name="app_budget">
+            <option value="">-- Select --</option>
+            <option value="$0 – Hobby / Open Source">$0 – Hobby / Open Source</option>
+            <option value="$5,000 – $10,000">$5,000 – $10,000</option>
+            <option value="$10,000 – $25,000">$10,000 – $25,000</option>
+            <option value="$25,000+">$25,000+</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="appDetails">Key Features / Details</label>
+          <textarea id="appDetails" name="app_details" rows="3"></textarea>
+        </div>
+      </div>
+      <!-- Collaboration / Ownership Choice (shown when pitching a Game or App idea) -->
+      <fieldset id="ownershipSection" class="contact-fieldset ownership-panel hidden" data-field="engagement_type">
+        <legend>How should VantaCore handle this idea? <span class="req-mark" aria-hidden="true">*</span></legend>
+        <div class="ownership-options">
+          <label class="ownership-card" for="engPaid">
+            <input type="radio" id="engPaid" name="engagement_type" value="paid_build" />
+            <div>
+              <strong>Paid Build-Out (Hire VantaCore)</strong>
+              <span>I want to pay VantaCore to help build out sections of this project (or the full build). I keep ownership of my project under an agreed contract.</span>
+            </div>
+          </label>
+          <label class="ownership-card" for="engHandoff">
+            <input type="radio" id="engHandoff" name="engagement_type" value="concept_handoff" />
+            <div>
+              <strong>Passion Project Concept Handoff</strong>
+              <span>This is a passion project I'm unable to build myself. If VantaCore takes it on, I give VantaCore permission to build, publish, and sell it as their own project.</span>
+            </div>
+          </label>
+        </div>
+        <p class="ownership-note">
+          Heads up: please don't send confidential or third-party-owned IP. Submitting an idea doesn't obligate either side, and we'll put written terms in place before any paid work starts.
+        </p>
+        <span class="field-error" id="engagementError" aria-live="polite"></span>
+      </fieldset>
+    {% endif %}
+
+    <!-- Message + Live Counter -->
+    <div class="field" data-field="message">
+      <div class="field-label-row">
+        <label for="contactMessage">{% if mode == 'nerd' %}Message{% else %}Project Summary / Message{% endif %} <span class="req-mark" aria-hidden="true">*</span></label>
+        <span class="char-hint" id="messageHint">0 / 10 min chars</span>
+      </div>
+      <textarea
+        id="contactMessage"
+        name="message"
+        rows="4"
+        aria-describedby="messageHint messageError"
+        required
+        minlength="10"
+      >{% if selected_project %}Hi! I'd love to learn more about {{ selected_project.title }} ({{ selected_project.status }}). {% endif %}</textarea>
+      <span class="field-error" id="messageError" aria-live="polite"></span>
+    </div>
+
+    <!-- Submission Readiness Bar -->
+    <div class="submit-footer">
+      <div class="ready-indicator" id="readyIndicator">Fill in name, email, and message to send</div>
+      <button type="submit" id="submitBtn" class="btn {% if mode == 'nerd' %}btn-nerd{% else %}btn-biz{% endif %} contact-submit">
+        {% if mode == 'nerd' %}Launch Message →{% else %}Send Business Inquiry →{% endif %}
+      </button>
+    </div>
+
+    <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
   </form>
 
-  <script>
-    const ideaCheckbox = document.getElementById('ideaCheckbox');
-    const ideaSection = document.getElementById('ideaSection');
-    const ideaType = document.getElementById('ideaType');
-    const gameFields = document.getElementById('gameFields');
-    const appFields = document.getElementById('appFields');
+  <!-- Confirmation Panel (Shown after successful send) -->
+  <section id="confirmationPanel" class="card-surface confirm-panel hidden" aria-live="polite">
+    <div class="confirm-icon" aria-hidden="true">✓</div>
+    <h2>Transmission Received</h2>
+    <p id="confirmSummary">Thanks for reaching out — we'll get back to you soon.</p>
+    <div class="hero-actions" style="justify-content: center;">
+      <button type="button" id="sendAnotherBtn" class="btn btn-ghost">Send Another Message</button>
+      <a href="{{ url_for('get_projects') }}" class="btn btn-primary">Explore Projects Orbit</a>
+    </div>
+  </section>
+</section>
+{% endblock %}
 
-    ideaCheckbox.addEventListener('change', () => {
-      ideaSection.classList.toggle('hidden', !ideaCheckbox.checked);
-    });
-
-    ideaType.addEventListener('change', () => {
-      gameFields.classList.toggle('hidden', ideaType.value !== 'Game');
-      appFields.classList.toggle('hidden', ideaType.value !== 'Application');
-    });
-
-    document.getElementById("contactForm").addEventListener("submit", async function (e) {
-      e.preventDefault();
-
-      const form = e.target;
-      const statusDiv = document.getElementById("formStatus");
-
-      const data = Object.fromEntries(new FormData(form).entries());
-
-      // gather checkbox group manually
-      data.game_platforms = [...form.querySelectorAll('input[name="game_platforms"]:checked')].map(e => e.value);
-      data.app_platforms = [...form.querySelectorAll('input[name="app_platforms"]:checked')].map(e => e.value);
-
-      try {
-        const response = await fetch("/submit-contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data),
-        });
-
-        const result = await response.json();
-
-        if (response.ok) {
-          statusDiv.innerHTML = `<div class="message-success">Message sent successfully!</div>`;
-          form.reset();
-          gameFields.classList.add("hidden");
-          appFields.classList.add("hidden");
-          ideaSection.classList.add("hidden");
-        } else {
-          statusDiv.innerHTML = `<div class="message-error">Error: ${result.error || "Try again later."}</div>`;
-        }
-      } catch (err) {
-        statusDiv.innerHTML = `<div class="message-error">Failed to send. Try again later.</div>`;
-      }
-    });
-  </script>
-
-</body>
-</html>
+{% block extra_js %}
+  <script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+{% endblock %}
